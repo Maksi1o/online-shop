@@ -9,9 +9,9 @@ import java.math.BigDecimal;
 @RequiredArgsConstructor
 public enum Battery {
     MAH_2400(2400, BigDecimal.ZERO),
-    MAH_3000(3000, new BigDecimal("300")),
-    MAH_4000(4000, new BigDecimal("6000"));
+    MAH_3000(3000, new BigDecimal("300.00")),
+    MAH_4000(4000, new BigDecimal("600.00"));
 
-    private final int capacity;
+    private final int capacityMah;
     private final BigDecimal surcharge;
 }

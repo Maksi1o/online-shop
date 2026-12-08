@@ -9,9 +9,9 @@ import java.math.BigDecimal;
 @RequiredArgsConstructor
 public enum Accessory {
     SCREEN_PROTECTOR(BigDecimal.ZERO),
-    CHARGER(new BigDecimal("100")),
-    CASE(new BigDecimal("150")),
-    CAR_HOLDER(new BigDecimal("300"));
+    CHARGER(new BigDecimal("100.00")),
+    CASE(new BigDecimal("150.00")),
+    CAR_HOLDER(new BigDecimal("300.00"));
 
     private final BigDecimal price;
 }

@@ -20,7 +20,7 @@ public abstract sealed class Product permits Computer, Smartphone, Electronics {
 
     public void assignId(Long id) {
         if (this.id != null) {
-            throw new IllegalStateException("Id already assigned");
+            throw new IllegalStateException("Id already assigned.");
         }
         this.id = Validation.requireNonNullValue(id, "Id");
     }
