@@ -4,6 +4,7 @@ import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
+import java.util.Set;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class Validation {
@@ -24,6 +25,21 @@ public final class Validation {
     public static int requireNonNegative(int value, String fieldName) {
         if (value < 0) {
             throw new IllegalArgumentException(fieldName + " cannot be negative.");
+        }
+        return value;
+    }
+
+    public static <T> T requireNonNullValue(T value, String fieldName) {
+        if (value == null) {
+            throw new IllegalArgumentException(fieldName + " cannot be null.");
+        }
+        return value;
+    }
+
+    public static <T> Set<T> requireNotEmpty(Set<T> value, String fieldName) {
+        requireNonNullValue(value, fieldName);
+        if (value.isEmpty()) {
+            throw new IllegalArgumentException(fieldName + " cannot be empty.");
         }
         return value;
     }

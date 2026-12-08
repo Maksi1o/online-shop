@@ -4,7 +4,6 @@ import com.maksio.validator.Validation;
 import lombok.Getter;
 
 import java.math.BigDecimal;
-import java.util.Objects;
 
 @Getter
 public abstract sealed class Product permits Computer, Smartphone, Electronics {
@@ -16,14 +15,13 @@ public abstract sealed class Product permits Computer, Smartphone, Electronics {
     protected Product(String name, BigDecimal price, int availableQuantity) {
         this.name = Validation.requireNotBlank(name, "Name");
         this.price = Validation.requireNonNegative(price, "Price");
-        this.availableQuantity = Validation.requireNonNegative(availableQuantity, "Quantity");
+        this.availableQuantity = Validation.requireNonNegative(availableQuantity, "Available quantity");
     }
 
     public void assignId(Long id) {
-        Objects.requireNonNull(id, "Id cannot be null");
         if (this.id != null) {
             throw new IllegalStateException("Id already assigned");
         }
-        this.id = id;
+        this.id = Validation.requireNonNullValue(id, "Id");
     }
 }
