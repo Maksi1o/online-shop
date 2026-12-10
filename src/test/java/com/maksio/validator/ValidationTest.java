@@ -35,8 +35,8 @@ class ValidationTest {
     void shouldThrowWhenBlank(String value) {
         // when & then
         assertThatThrownBy(() -> Validation.requireNotBlank(value, FIELD_NAME))
-                .isInstanceOf(ValidationException.class)
-                .hasMessage("Field cannot be blank.");
+            .isInstanceOf(ValidationException.class)
+            .hasMessage("Field cannot be blank.");
     }
 
     @ParameterizedTest
@@ -59,16 +59,16 @@ class ValidationTest {
 
         // when & then
         assertThatThrownBy(() -> Validation.requireNonNegative(amount, FIELD_NAME))
-                .isInstanceOf(ValidationException.class)
-                .hasMessage("Field cannot be null or negative.");
+            .isInstanceOf(ValidationException.class)
+            .hasMessage("Field cannot be null or negative.");
     }
 
     @Test
     void shouldThrowWhenBigDecimalIsNull() {
         // when & then
         assertThatThrownBy(() -> Validation.requireNonNegative((BigDecimal) null, FIELD_NAME))
-                .isInstanceOf(ValidationException.class)
-                .hasMessage("Field cannot be null or negative.");
+            .isInstanceOf(ValidationException.class)
+            .hasMessage("Field cannot be null or negative.");
     }
 
     @ParameterizedTest
@@ -85,8 +85,8 @@ class ValidationTest {
     void shouldThrowWhenIntIsNegative() {
         // when & then
         assertThatThrownBy(() -> Validation.requireNonNegative(-1, FIELD_NAME))
-                .isInstanceOf(ValidationException.class)
-                .hasMessage("Field cannot be negative.");
+            .isInstanceOf(ValidationException.class)
+            .hasMessage("Field cannot be negative.");
     }
 
     @Test
@@ -105,8 +105,8 @@ class ValidationTest {
     void shouldThrowWhenValueIsNull() {
         // when & then
         assertThatThrownBy(() -> Validation.requireNonNullValue(null, FIELD_NAME))
-                .isInstanceOf(ValidationException.class)
-                .hasMessage("Field cannot be null.");
+            .isInstanceOf(ValidationException.class)
+            .hasMessage("Field cannot be null.");
     }
 
     @Test
@@ -128,15 +128,15 @@ class ValidationTest {
 
         // when & then
         assertThatThrownBy(() -> Validation.requireNotEmpty(values, FIELD_NAME))
-                .isInstanceOf(ValidationException.class)
-                .hasMessage("Field cannot be empty.");
+            .isInstanceOf(ValidationException.class)
+            .hasMessage("Field cannot be empty.");
     }
 
     @Test
     void shouldThrowWhenSetIsNull() {
         // when & then
         assertThatThrownBy(() -> Validation.requireNotEmpty(null, FIELD_NAME))
-                .isInstanceOf(ValidationException.class)
-                .hasMessage("Field cannot be null.");
+            .isInstanceOf(ValidationException.class)
+            .hasMessage("Field cannot be null.");
     }
 }

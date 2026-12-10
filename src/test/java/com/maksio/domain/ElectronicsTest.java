@@ -8,9 +8,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import java.math.BigDecimal;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.Assertions.*;
 
 class ElectronicsTest {
 
@@ -36,8 +34,8 @@ class ElectronicsTest {
     void shouldThrowWhenNameIsBlank(String name) {
         // when & then
         assertThatThrownBy(() -> new Electronics(name, PRICE, QUANTITY))
-                .isInstanceOf(ValidationException.class)
-                .hasMessage("Name cannot be blank.");
+            .isInstanceOf(ValidationException.class)
+            .hasMessage("Name cannot be blank.");
     }
 
     @Test
@@ -47,16 +45,16 @@ class ElectronicsTest {
 
         // when & then
         assertThatThrownBy(() -> new Electronics(NAME, negativePrice, QUANTITY))
-                .isInstanceOf(ValidationException.class)
-                .hasMessage("Price cannot be null or negative.");
+            .isInstanceOf(ValidationException.class)
+            .hasMessage("Price cannot be null or negative.");
     }
 
     @Test
     void shouldThrowWhenQuantityIsNegative() {
         // when & then
         assertThatThrownBy(() -> new Electronics(NAME, PRICE, -1))
-                .isInstanceOf(ValidationException.class)
-                .hasMessage("Available quantity cannot be negative.");
+            .isInstanceOf(ValidationException.class)
+            .hasMessage("Available quantity cannot be negative.");
     }
 
     @Test
@@ -82,8 +80,8 @@ class ElectronicsTest {
 
         // then
         assertThat(thrown)
-                .isInstanceOf(IllegalStateException.class)
-                .hasMessage("Id already assigned.");
+            .isInstanceOf(IllegalStateException.class)
+            .hasMessage("Id already assigned.");
         assertThat(electronics.getId()).isEqualTo(1L);
     }
 
@@ -97,8 +95,8 @@ class ElectronicsTest {
 
         // then
         assertThat(thrown)
-                .isInstanceOf(ValidationException.class)
-                .hasMessage("Id cannot be null.");
+            .isInstanceOf(ValidationException.class)
+            .hasMessage("Id cannot be null.");
         assertThat(electronics.getId()).isNull();
     }
 }

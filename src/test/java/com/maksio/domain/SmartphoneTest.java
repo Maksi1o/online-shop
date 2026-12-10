@@ -46,39 +46,39 @@ class SmartphoneTest {
     void shouldThrowWhenAllowedColorsAreEmpty() {
         // when & then
         assertThatThrownBy(() -> new Smartphone(NAME, PRICE, QUANTITY, Set.of(), BATTERIES, ACCESSORIES))
-                .isInstanceOf(ValidationException.class)
-                .hasMessage("Allowed colors cannot be empty.");
+            .isInstanceOf(ValidationException.class)
+            .hasMessage("Allowed colors cannot be empty.");
     }
 
     @Test
     void shouldThrowWhenAllowedBatteriesAreEmpty() {
         // when & then
         assertThatThrownBy(() -> new Smartphone(NAME, PRICE, QUANTITY, COLORS, Set.of(), ACCESSORIES))
-                .isInstanceOf(ValidationException.class)
-                .hasMessage("Allowed batteries cannot be empty.");
+            .isInstanceOf(ValidationException.class)
+            .hasMessage("Allowed batteries cannot be empty.");
     }
 
     @Test
     void shouldThrowWhenAllowedColorsAreNull() {
         // when & then
         assertThatThrownBy(() -> new Smartphone(NAME, PRICE, QUANTITY, null, BATTERIES, ACCESSORIES))
-                .isInstanceOf(ValidationException.class)
-                .hasMessage("Allowed colors cannot be null.");
+            .isInstanceOf(ValidationException.class)
+            .hasMessage("Allowed colors cannot be null.");
     }
 
     @Test
     void shouldThrowWhenAllowedBatteriesAreNull() {
         // when & then
         assertThatThrownBy(() -> new Smartphone(NAME, PRICE, QUANTITY, COLORS, null, ACCESSORIES))
-                .isInstanceOf(ValidationException.class)
-                .hasMessage("Allowed batteries cannot be null.");
+            .isInstanceOf(ValidationException.class)
+            .hasMessage("Allowed batteries cannot be null.");
     }
 
     @Test
     void shouldThrowWhenAllowedAccessoriesAreNull() {
         // when & then
         assertThatThrownBy(() -> new Smartphone(NAME, PRICE, QUANTITY, COLORS, BATTERIES, null))
-                .isInstanceOf(ValidationException.class)
-                .hasMessage("Allowed accessories cannot be null.");
+            .isInstanceOf(ValidationException.class)
+            .hasMessage("Allowed accessories cannot be null.");
     }
 }
