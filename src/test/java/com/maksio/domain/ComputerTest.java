@@ -35,32 +35,32 @@ class ComputerTest {
     void shouldThrowWhenAllowedRamsAreEmpty() {
         // when & then
         assertThatThrownBy(() -> new Computer(NAME, PRICE, QUANTITY, Set.of(), CPUS))
-                .isInstanceOf(ValidationException.class)
-                .hasMessage("Allowed RAMs cannot be empty.");
+            .isInstanceOf(ValidationException.class)
+            .hasMessage("Allowed RAMs cannot be empty.");
     }
 
     @Test
     void shouldThrowWhenAllowedRamsAreNull() {
         // when & then
         assertThatThrownBy(() -> new Computer(NAME, PRICE, QUANTITY, null, CPUS))
-                .isInstanceOf(ValidationException.class)
-                .hasMessage("Allowed RAMs cannot be null.");
+            .isInstanceOf(ValidationException.class)
+            .hasMessage("Allowed RAMs cannot be null.");
     }
 
     @Test
     void shouldThrowWhenAllowedCpusAreEmpty() {
         // when & then
         assertThatThrownBy(() -> new Computer(NAME, PRICE, QUANTITY, RAMS, Set.of()))
-                .isInstanceOf(ValidationException.class)
-                .hasMessage("Allowed CPUs cannot be empty.");
+            .isInstanceOf(ValidationException.class)
+            .hasMessage("Allowed CPUs cannot be empty.");
     }
 
     @Test
     void shouldThrowWhenAllowedCpusAreNull() {
         // when & then
         assertThatThrownBy(() -> new Computer(NAME, PRICE, QUANTITY, RAMS, null))
-                .isInstanceOf(ValidationException.class)
-                .hasMessage("Allowed CPUs cannot be null.");
+            .isInstanceOf(ValidationException.class)
+            .hasMessage("Allowed CPUs cannot be null.");
     }
 
     @Test
@@ -83,6 +83,6 @@ class ComputerTest {
 
         // when & then
         assertThatThrownBy(() -> computer.getAllowedRams().add(Ram.GB_32))
-                .isInstanceOf(UnsupportedOperationException.class);
+            .isInstanceOf(UnsupportedOperationException.class);
     }
 }
